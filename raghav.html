@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Instagram Followers Generator Demo</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Arial, sans-serif;
+    }
+
+    body{
+      height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      background:#0f0f0f;
+      overflow:hidden;
+      color:white;
+    }
+
+    /* Animated Background */
+
+    body::before{
+      content:"";
+      position:absolute;
+      width:200%;
+      height:200%;
+      background:
+      radial-gradient(circle, #ff0066 1px, transparent 1px);
+      background-size:40px 40px;
+      animation:moveBg 20s linear infinite;
+      opacity:0.15;
+    }
+
+    @keyframes moveBg{
+      0%{
+        transform:translate(0,0);
+      }
+      100%{
+        transform:translate(-200px,-200px);
+      }
+    }
+
+    .container{
+      position:relative;
+      width:350px;
+      background:#181818;
+      padding:30px;
+      border-radius:20px;
+      box-shadow:0 0 25px rgba(255,0,102,0.4);
+      text-align:center;
+      z-index:1;
+    }
+
+    .logo{
+      font-size:28px;
+      margin-bottom:10px;
+    }
+
+    h2{
+      margin-bottom:20px;
+      color:#ff2e7e;
+    }
+
+    input, select{
+      width:100%;
+      padding:12px;
+      margin:10px 0;
+      border:none;
+      border-radius:10px;
+      background:#262626;
+      color:white;
+      outline:none;
+      font-size:15px;
+    }
+
+    button{
+      width:100%;
+      padding:12px;
+      border:none;
+      border-radius:10px;
+      background:linear-gradient(45deg,#ff0066,#ff3399);
+      color:white;
+      font-size:16px;
+      cursor:pointer;
+      transition:0.3s;
+      margin-top:10px;
+    }
+
+    button:hover{
+      transform:scale(1.03);
+      box-shadow:0 0 15px #ff0066;
+    }
+
+    .loading{
+      display:none;
+      margin-top:20px;
+    }
+
+    .progress-box{
+      width:100%;
+      height:20px;
+      background:#333;
+      border-radius:20px;
+      overflow:hidden;
+      margin-top:15px;
+    }
+
+    .progress{
+      width:0%;
+      height:100%;
+      background:linear-gradient(90deg,#ff0066,#ff66a3);
+      transition:0.3s;
+    }
+
+    .status{
+      margin-top:10px;
+      font-size:14px;
+      color:#aaa;
+    }
+
+    .result{
+      display:none;
+      margin-top:20px;
+      animation:fadeIn 1s ease;
+    }
+
+    @keyframes fadeIn{
+      from{
+        opacity:0;
+        transform:translateY(10px);
+      }
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+
+    .success{
+      color:#00ff99;
+      font-size:20px;
+      margin-bottom:10px;
+    }
+
+    .follow-btn{
+      text-decoration:none;
+    }
+
+    .footer{
+      margin-top:20px;
+      font-size:12px;
+      color:#777;
+    }
+
+  </style>
+</head>
+<body>
+
+  <div class="container">
+
+    <div class="logo">🚀</div>
+
+    <h2>Followers Generator</h2>
+
+    <input type="text" id="username" placeholder="Enter Instagram Username">
+
+    <select id="followers">
+      <option>1,000 Followers</option>
+      <option>5,000 Followers</option>
+      <option>10,000 Followers</option>
+      <option>50,000 Followers</option>
+      <option>100,000 Followers</option>
+    </select>
+
+    <button onclick="startGenerator()">
+      Generate Followers
+    </button>
+
+    <!-- Loading -->
+
+    <div class="loading" id="loading">
+
+      <p>Connecting to Instagram Servers...</p>
+
+      <div class="progress-box">
+        <div class="progress" id="progress"></div>
+      </div>
+
+      <div class="status" id="status">
+        Initializing...
+      </div>
+
+    </div>
+
+    <!-- Result -->
+
+    <div class="result" id="result">
+
+      <div class="success">
+        Verification Required ⚠️
+      </div>
+
+      <p>
+        Follow <b>@Iconic.raghav</b> to unlock followers.
+      </p>
+
+      <br>
+
+      <a
+        class="follow-btn"
+        href="https://instagram.com/Iconic.raghav"
+        target="_blank"
+      >
+        <button>
+          Follow Now
+        </button>
+      </a>
+
+    </div>
+
+    <div class="footer">
+      Demo Website • Educational Purpose Only
+    </div>
+
+  </div>
+
+  <script>
+
+    function startGenerator(){
+
+      let username =
+      document.getElementById("username").value;
+
+      if(username === ""){
+        alert("Please enter Instagram username");
+        return;
+      }
+
+      document.getElementById("loading")
+      .style.display = "block";
+
+      let progress =
+      document.getElementById("progress");
+
+      let status =
+      document.getElementById("status");
+
+      let width = 0;
+
+      let messages = [
+        "Connecting...",
+        "Bypassing security...",
+        "Injecting followers...",
+        "Verifying account...",
+        "Completing process..."
+      ];
+
+      let count = 0;
+
+      let interval = setInterval(() => {
+
+        width += 20;
+
+        progress.style.width = width + "%";
+
+        status.innerText = messages[count];
+
+        count++;
+
+        if(width >= 100){
+
+          clearInterval(interval);
+
+          setTimeout(() => {
+
+            document.getElementById("result")
+            .style.display = "block";
+
+          }, 700);
+
+        }
+
+      }, 1000);
+
+    }
+
+  </script>
+
+</body>
+</html>
